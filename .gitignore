@@ -1,0 +1,31 @@
+# --- Secrets (NEVER commit) -------------------------------------------
+.env
+*.env
+!.env.example
+
+# --- Python ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Local databases and runtime data ----------------------------------
+instance/
+*.db
+*.sqlite
+*.sqlite3
+flask_session/
+
+# --- Logs --------------------------------------------------------------
+logs/
+*.log
+
+# --- Editors / OS ------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
