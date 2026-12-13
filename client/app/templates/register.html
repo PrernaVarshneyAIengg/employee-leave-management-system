@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Create employee account | Leave Management{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-intro">
+    <span class="eyebrow">EMPLOYEE PORTAL</span>
+    <h1>Make leave management<br><span>simpler.</span></h1>
+    <p>Create your employee account to submit leave requests and track every update in one place.</p>
+    <div class="auth-points"><span>✓ Secure account</span><span>✓ Live request tracking</span><span>✓ Clear approval status</span></div>
+  </div>
+  <div class="auth-card">
+    <div class="brand-mark">LM</div>
+    <h2>Create your account</h2><p class="muted">Register as an employee to get started.</p>
+    <form id="register-form" novalidate>
+      <label for="full-name">Full name</label><input class="form-control" id="full-name" maxlength="120" autocomplete="name" required placeholder="Your full name">
+      <label for="email">Work email</label><input class="form-control" id="email" type="email" autocomplete="email" required placeholder="you@company.com">
+      <label for="password">Password</label><input class="form-control" id="password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters">
+      <label for="confirm-password">Confirm password</label><input class="form-control" id="confirm-password" type="password" autocomplete="new-password" required placeholder="Re-enter your password">
+      <button type="submit" class="btn btn-primary w-100 auth-submit"><span class="spinner-border spinner-border-sm d-none"></span><span class="btn-label">Create employee account</span></button>
+    </form>
+    <p class="auth-foot">Already registered? <a href="{{ url_for('main.login_page') }}">Sign in</a></p>
+    <p class="security-note">Administrator accounts are provisioned securely by the system administrator.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/register.js') }}"></script>{% endblock %}

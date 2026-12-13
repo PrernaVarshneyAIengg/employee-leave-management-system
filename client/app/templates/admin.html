@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Admin | Leave Management{% endblock %}
+
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">WORKSPACE / ADMIN</span><h1>Overview</h1><p class="muted">Review employee leave requests and keep decisions moving.</p></div><div class="heading-pill">Administrator</div></div>
+<div class="row g-3 mb-4" id="admin-stats">
+  <div class="col-sm-4"><div class="stat-card"><span>Total requests</span><strong id="stat-total">—</strong><small>Across the organisation</small></div></div>
+  <div class="col-sm-4"><div class="stat-card"><span>Awaiting review</span><strong id="stat-pending">—</strong><small>Needs your attention</small></div></div>
+  <div class="col-sm-4"><div class="stat-card"><span>Approved</span><strong id="stat-approved">—</strong><small>Requests approved</small></div></div>
+</div>
+
+<div class="panel-card mb-4">
+  <div class="section-heading"><div><h2>Find requests</h2><p>Filter by status, employee or date range.</p></div></div>
+  <div class="card-body">
+    <form id="filter-form" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label" for="f-status">Status</label>
+        <select id="f-status" class="form-select">
+          <option value="">All</option><option>Pending</option>
+          <option>Approved</option><option>Rejected</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="f-employee">Employee</label>
+        <select id="f-employee" class="form-select"><option value="">All</option></select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="f-from">From</label>
+        <input type="date" id="f-from" class="form-control">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="f-to">To</label>
+        <input type="date" id="f-to" class="form-control">
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <button type="button" id="reset-btn" class="btn btn-outline-secondary">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="panel-card">
+  <div class="section-heading"><div><h2>Leave requests</h2><p>Review and manage employee submissions.</p></div><span id="result-count" class="count-pill">0 records</span></div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr>
+        <th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th>
+        <th>Reason</th><th>Status</th><th>Admin comment</th><th class="text-end">Actions</th>
+      </tr></thead>
+      <tbody id="leave-table-body"></tbody>
+    </table>
+  </div>
+  <div id="table-loading" class="text-center p-3 d-none"><div class="spinner-border text-primary" role="status"></div></div>
+</div>
+
+<!-- History modal -->
+<div class="modal fade" id="history-modal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><div><span class="eyebrow">EMPLOYEE RECORD</span><h2 class="modal-title fs-5" id="history-title">Leave history</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body"><p class="muted">All leave requests submitted by this employee, including current status and administrator comments.</p><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Submitted</th><th>Leave type</th><th>Dates</th><th>Days</th><th>Status</th><th>Admin comment</th></tr></thead><tbody id="history-table-body"></tbody></table></div><div id="history-loading" class="text-center py-4 d-none"><div class="spinner-border"></div></div></div>
+</div></div></div>
+
+{# Decision modal #}
+<div class="modal fade" id="decision-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="decision-title">Decision</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="decision-id">
+      <div id="decision-errors" class="alert alert-danger d-none"></div>
+      <label class="form-label" for="decision-comment">Comment (optional)</label>
+      <textarea id="decision-comment" class="form-control" rows="3" maxlength="500"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      <button type="button" id="decision-reject" class="btn btn-danger">Reject</button>
+      <button type="button" id="decision-approve" class="btn btn-success">Approve</button>
+    </div>
+  </div></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Sign in | Leave Management{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-intro">
+    <span class="eyebrow">LEAVE MANAGEMENT PORTAL</span>
+    <h1>Your time matters.<br><span>Manage it better.</span></h1>
+    <p>A clearer, simpler way to request time off, follow approvals and stay informed.</p>
+    <div class="auth-points"><span>✓ One place for every request</span><span>✓ Transparent approval updates</span><span>✓ Secure role-based access</span></div>
+  </div>
+  <div class="auth-card">
+        <div class="brand-mark">LM</div>
+        <h2>Welcome back</h2><p class="muted">Sign in to continue to your workspace.</p>
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email"
+                   autocomplete="username" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password"
+                   autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+            <span class="btn-label">Sign in</span>
+          </button>
+        </form>
+        <p class="auth-foot">New employee? <a href="{{ url_for('main.register_page') }}">Create an account</a></p>
+        <p class="security-note">Admin access is created through the secure setup process.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

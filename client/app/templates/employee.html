@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}My Leave | Leave Management{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">My leave dashboard</h1>
+
+{# Summary cards are filled by employee.js #}
+<div class="row g-3 mb-4" id="summary">
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="fs-3" id="count-total">0</div><div class="text-muted">Total</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="fs-3 text-warning" id="count-pending">0</div><div class="text-muted">Pending</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="fs-3 text-success" id="count-approved">0</div><div class="text-muted">Approved</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+    <div class="fs-3 text-danger" id="count-rejected">0</div><div class="text-muted">Rejected</div></div></div></div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header">New leave request</div>
+  <div class="card-body">
+    <form id="leave-form" class="row g-3" novalidate>
+      <div class="col-md-3">
+        <label for="leave_type" class="form-label">Leave type</label>
+        <select id="leave_type" class="form-select" required>
+          <option value="">Choose...</option>
+          <option>Casual</option><option>Sick</option>
+          <option>Annual</option><option>Unpaid</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="start_date" class="form-label">Start date</label>
+        <input type="date" id="start_date" class="form-control" required>
+      </div>
+      <div class="col-md-3">
+        <label for="end_date" class="form-label">End date</label>
+        <input type="date" id="end_date" class="form-control" required>
+      </div>
+      <div class="col-md-12">
+        <label for="reason" class="form-label">Reason</label>
+        <textarea id="reason" class="form-control" rows="2" maxlength="500" required></textarea>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">
+          <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+          <span class="btn-label">Submit request</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>My requests</span>
+    <button id="refresh-btn" class="btn btn-sm btn-outline-secondary" type="button">Refresh</button>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr>
+        <th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th>
+        <th>Status</th><th>Admin comment</th><th class="text-end">Actions</th>
+      </tr></thead>
+      <tbody id="leave-table-body"></tbody>
+    </table>
+  </div>
+  <div id="table-loading" class="text-center p-3 d-none">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+</div>
+
+{# Edit modal #}
+<div class="modal fade" id="edit-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <form id="edit-form" novalidate>
+      <div class="modal-header"><h5 class="modal-title">Edit request</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id">
+        <div id="edit-errors" class="alert alert-danger d-none"></div>
+        <div class="mb-3"><label class="form-label" for="edit-leave_type">Leave type</label>
+          <select id="edit-leave_type" class="form-select">
+            <option>Casual</option><option>Sick</option>
+            <option>Annual</option><option>Unpaid</option></select></div>
+        <div class="row g-3 mb-3">
+          <div class="col"><label class="form-label" for="edit-start_date">Start date</label>
+            <input type="date" id="edit-start_date" class="form-control"></div>
+          <div class="col"><label class="form-label" for="edit-end_date">End date</label>
+            <input type="date" id="edit-end_date" class="form-control"></div>
+        </div>
+        <div><label class="form-label" for="edit-reason">Reason</label>
+          <textarea id="edit-reason" class="form-control" rows="2" maxlength="500"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">
+          <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+          <span class="btn-label">Save changes</span></button>
+      </div>
+    </form>
+  </div></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/employee.js') }}"></script>
+{% endblock %}
